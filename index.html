@@ -50,7 +50,7 @@
 
     .buttons {
       position: relative;
-      height: 120px;
+      height: 140px;
     }
 
     button {
@@ -59,8 +59,8 @@
       border: none;
       border-radius: 12px;
       cursor: pointer;
-      transition: all 0.25s ease;
       position: absolute;
+      transition: all 0.25s ease;
     }
 
     #coupleBtn {
@@ -70,6 +70,10 @@
       box-shadow: 0 8px 20px rgba(255, 77, 109, 0.4);
     }
 
+    #coupleBtn:hover {
+      transform: scale(1.08);
+    }
+
     #friendsBtn {
       left: 55%;
       background: #ffffff;
@@ -77,7 +81,7 @@
       box-shadow: 0 6px 15px rgba(0,0,0,0.15);
     }
 
-    /* 🎉 Overlay */
+    /* Overlay */
     .overlay {
       position: fixed;
       top: 0;
@@ -116,7 +120,7 @@
       transform: scale(1);
     }
 
-    /* 🎊 Confetti */
+    /* Confetti */
     .confetti {
       position: fixed;
       width: 10px;
@@ -132,7 +136,6 @@
         transform: translateY(100vh) rotate(720deg);
       }
     }
-
   </style>
 </head>
 
@@ -148,7 +151,7 @@
     </div>
   </div>
 
-  <!-- 🎯 Overlay -->
+  <!-- Overlay -->
   <div class="overlay" id="overlay">
     <div class="banner">
       Bingo! You made the right choice! 😌💖<br><br>
@@ -159,8 +162,7 @@
   <script>
     const friendsBtn = document.getElementById("friendsBtn");
 
-    // Runaway button
-    friendsBtn.addEventListener("mouseover", () => {
+    function moveButton() {
       const card = document.querySelector(".card");
       const rect = card.getBoundingClientRect();
 
@@ -169,6 +171,15 @@
 
       friendsBtn.style.left = x + "px";
       friendsBtn.style.top = y + "px";
+    }
+
+    // Move on hover
+    friendsBtn.addEventListener("mouseover", moveButton);
+
+    // Move on click (prevents clicking)
+    friendsBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      moveButton();
     });
 
     function selectCouple() {
