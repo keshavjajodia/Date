@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Important Question 😌</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(15px);
+      border-radius: 25px;
+      padding: 50px 40px;
+      text-align: center;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+      width: 400px;
+      position: relative;
+    }
+
+    h1 {
+      font-size: 26px;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      font-size: 18px;
+      font-weight: 300;
+      color: #fff;
+      margin-bottom: 40px;
+    }
+
+    .buttons {
+      position: relative;
+      height: 120px;
+    }
+
+    button {
+      padding: 14px 24px;
+      font-size: 16px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      position: absolute;
+    }
+
+    #coupleBtn {
+      left: 20%;
+      background: #ff4d6d;
+      color: white;
+      box-shadow: 0 8px 20px rgba(255, 77, 109, 0.4);
+    }
+
+    #friendsBtn {
+      left: 55%;
+      background: #ffffff;
+      color: #666;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+    }
+
+    /* 🎉 Overlay */
+    .overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(0,0,0,0.6);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s ease;
+    }
+
+    .overlay.show {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .banner {
+      background: linear-gradient(135deg, #ff4d6d, #ff8fab);
+      padding: 40px 60px;
+      border-radius: 20px;
+      color: white;
+      font-size: 28px;
+      font-weight: 600;
+      text-align: center;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+      transform: scale(0.7);
+      transition: transform 0.4s ease;
+      z-index: 2;
+    }
+
+    .overlay.show .banner {
+      transform: scale(1);
+    }
+
+    /* 🎊 Confetti */
+    .confetti {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      top: -10px;
+      opacity: 0.8;
+      animation: fall linear forwards;
+      z-index: 1;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(100vh) rotate(720deg);
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <div class="card">
+    <h1>Since we're going on a date this Sunday... 😌</h1>
+    <h2>What kind of date is it?</h2>
+
+    <div class="buttons">
+      <button id="coupleBtn" onclick="selectCouple()">💖 Couple Date</button>
+      <button id="friendsBtn">🙂 Friends Date</button>
+    </div>
+  </div>
+
+  <!-- 🎯 Overlay -->
+  <div class="overlay" id="overlay">
+    <div class="banner">
+      Bingo! You made the right choice! 😌💖<br><br>
+      See you soon 😉
+    </div>
+  </div>
+
+  <script>
+    const friendsBtn = document.getElementById("friendsBtn");
+
+    // Runaway button
+    friendsBtn.addEventListener("mouseover", () => {
+      const card = document.querySelector(".card");
+      const rect = card.getBoundingClientRect();
+
+      const x = Math.random() * (rect.width - 100);
+      const y = Math.random() * (rect.height - 50);
+
+      friendsBtn.style.left = x + "px";
+      friendsBtn.style.top = y + "px";
+    });
+
+    function selectCouple() {
+      document.getElementById("overlay").classList.add("show");
+      launchConfetti();
+    }
+
+    function launchConfetti() {
+      const colors = ["#ff4d6d", "#ff8fab", "#ffffff", "#ffd6e0"];
+
+      for (let i = 0; i < 120; i++) {
+        const confetti = document.createElement("div");
+        confetti.classList.add("confetti");
+
+        confetti.style.left = Math.random() * window.innerWidth + "px";
+        confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        confetti.style.animationDuration = (2 + Math.random() * 3) + "s";
+
+        document.body.appendChild(confetti);
+
+        setTimeout(() => confetti.remove(), 5000);
+      }
+    }
+  </script>
+
+</body>
+</html>
